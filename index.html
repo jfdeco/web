@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <title>建锋道具 - 连锁店铺整体装修服务商</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f7f7f7;
+      color: #222;
+    }
+    .hero {
+      height: 100vh;
+      background: url("base.jpg") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8vw;
+      color: #fff;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(255,255,255,0.55), rgba(255,255,255,0.1));
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      max-width: 520px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      margin: 0 0 6px;
+      letter-spacing: 0.04em;
+    }
+    .hero p {
+      margin: 0;
+    }
+    .hero .sub {
+      font-size: 20px;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+    .hero .mini {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-bottom: 32px;
+    }
+    .hero button {
+      padding: 10px 28px;
+      border-radius: 999px;
+      border: none;
+      background: #ff9b3f;
+      color: #111;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    section {
+      padding: 80px 8vw;
+      background: #f7f7f7;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 0 0 32px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card img {
+      width: 100%;
+      display: block;
+      height: 220px;
+      object-fit: cover;
+      background: #ddd;
+    }
+    .project-info {
+      padding: 16px 18px 18px;
+    }
+    .project-info h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+    .project-info span {
+      font-size: 13px;
+      color: #777;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+    .about {
+      display: grid;
+      /*grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+      gap: 40px;*/
+      align-items: center;
+    }
+    .avatar {
+      /*width: 260px;*/
+      height: 500px;
+      border-radius: 32px;
+      background: #eee;
+      overflow: hidden;
+      display: flex;
+      justify-content: center; /* 水平居中 */
+      align-items: center;    /* 垂直居中 */
+    }
+    .avatar img {
+      max-width: 95%;
+      max-height: 90%;
+      margin: auto auto;
+      object-fit: cover;
+    }
+    .about p {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 14px;
+      justify-content:center; /* 水平右对齐 */
+    }
+    .contact-item {
+      opacity: 0.85;
+    }
+    .qr {
+      /*width: 160px;
+      height: 160px;
+      background: rgba(145,196,47,0.06);*/
+      border-radius: 12px;
+      text-align: center;
+      vertical-align: center;
+    }
+
+    .container {
+        width: min(var(--max), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+    .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 0 20px;
+      }
+      .hero h1 {
+        font-size: 34px;
+      }
+      section {
+        padding: 56px 20px;
+      }
+      .about {
+        grid-template-columns: 1fr;
+      }
+      .avatar {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 首屏 -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>以道具为笔，<br/>绘就品牌商业的宏图</h1>
+      <p class="sub">装修 · 道具 · 美陈</p>
+      <p class="mini">深耕商业空间，只为让每一个品牌都闪闪发光</p>
+      <button onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+        案例
+      </button>
+    </div>
+  </header>
+  <!-- 作品区 -->
+  <section id="projects">
+    <h2 style="text-align: center;">项目案例</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="proj1.jpg" alt="罗莱家纺 南通大展厅" />
+        <div class="project-info">
+          <h3>罗莱家纺 南通大展厅</h3>
+          <span>家纺 · 展厅</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="proj2.jpg" alt="奥康 绍兴上虞万达" />
+        <div class="project-info">
+          <h3>奥康 绍兴上虞万达</h3>
+          <span>鞋服 · 店铺</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="proj3.jpg" alt="比亚迪腾势 上海仲盛世界商城" />
+        <div class="project-info">
+          <h3>比亚迪腾势 上海仲盛世界商城</h3>
+          <span>新能源汽车 · 展厅</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 关于 -->
+  <section id="about">
+    <h2 style="text-align: center;">合作客户</h2>
+    <div class="about">
+      <div class="avatar">
+        <img src="logowall.png" alt="" />
+      </div>
+      <!--<div>
+        <h2>ABOUT</h2>
+        <p>专注办公、商业、公建空间。</p>
+        <p>平衡功能、动线与品牌表达。</p>
+        <p>10+ 年项目经验。</p>
+        <div class="tags">
+          <span class="tag">办公</span>
+          <span class="tag">展厅</span>
+          <span class="tag">零售</span>
+          <span class="tag">公共</span>
+        </div>
+      </div>-->
+    </div>
+  </section>
+  <!-- 联系方式 -->
+  <section id="contact">
+    <h2 style="text-align: center;">联系我们</h2>
+    <div class="contact-row">
+      <div class="qr"><img src="tiktok.png" width="120" height="120" alt="抖音企业号" /></div>
+      <div class="width: 120px;"></div>
+      <div class="qr"><img src="qrcode.png" width="120" height="120" alt="微信公众号"/></div>
+      <div class="width: 120px;"></div>
+      <div class="qr" style="text-align: left;">
+        <p>电话: 159-2163-0903</p>
+        <p>邮箱: jfdeco@jfdeco.com</p>
+        <p>地址：江苏省建湖县建县路18号</p>
+      </div>
+    </div>
+    <!--<div>
+        <p style="text-align: center;">电话: 159-2163-0903 | 邮箱: jfdeco@jfdeco.com | 地址：江苏省盐城市建湖县高作镇科技创业园建县路18号</p>
+    </div>-->
+  </section>
+
+  <section id="footer">
+      <div class="footer-inner">
+        <div>© <span id="year"></span>建锋道具  沪ICP备18009515号-2</div>
+        <div>店铺装修 · 展柜制作 · 全国服务</div>
+      </div>
+      <div></div>
+  </section>
+
+</body>
+</html>
